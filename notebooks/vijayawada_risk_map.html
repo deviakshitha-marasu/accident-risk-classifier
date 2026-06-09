@@ -1,0 +1,1094 @@
+<div style="width:100%;"><div style="position:relative;width:100%;height:0;padding-bottom:60%;"><span style="color:#565656">Make this Notebook Trusted to load map: File -> Trust Notebook</span><iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    
+    &lt;meta http-equiv=&quot;content-type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://code.jquery.com/jquery-3.7.1.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js&quot;&gt;&lt;/script&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css&quot;/&gt;
+    
+            &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
+            &lt;style&gt;
+                #map_0fed191ab2f5f32538aa21141236c27a {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            &lt;/style&gt;
+
+            &lt;style&gt;html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            &lt;/style&gt;
+
+            &lt;style&gt;#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            &lt;/style&gt;
+
+            &lt;script&gt;
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            &lt;/script&gt;
+
+        
+&lt;/head&gt;
+&lt;body&gt;
+    
+    
+    &lt;div style=&quot;position: fixed;
+                top: 10px; left: 50%;
+                transform: translateX(-50%);
+                z-index: 1000;
+                background-color: white;
+                padding: 10px 20px;
+                border-radius: 8px;
+                border: 2px solid #333;
+                font-family: Arial;
+                font-size: 16px;
+                font-weight: bold;
+                box-shadow: 2px 2px 6px rgba(0,0,0,0.3);&quot;&gt;
+        🚦 Accident Risk Zones — Vijayawada
+    &lt;/div&gt;
+    
+    
+    &lt;div style=&quot;position: fixed;
+                bottom: 30px; right: 10px;
+                z-index: 1000;
+                background-color: white;
+                padding: 15px;
+                border-radius: 8px;
+                border: 2px solid #333;
+                font-family: Arial;
+                font-size: 13px;
+                box-shadow: 2px 2px 6px rgba(0,0,0,0.3);&quot;&gt;
+        &lt;b&gt;Risk Zone Legend&lt;/b&gt;&lt;br&gt;&lt;br&gt;
+        🔴 &lt;b&gt;Dangerous:&lt;/b&gt; 8 zones&lt;br&gt;
+        🟢 &lt;b&gt;Safe:&lt;/b&gt; 12 zones&lt;br&gt;&lt;br&gt;
+        &lt;i&gt;Click pins for details&lt;/i&gt;
+    &lt;/div&gt;
+    
+    
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_0fed191ab2f5f32538aa21141236c27a&quot; &gt;&lt;/div&gt;
+        
+&lt;/body&gt;
+&lt;script&gt;
+    
+    
+            var map_0fed191ab2f5f32538aa21141236c27a = L.map(
+                &quot;map_0fed191ab2f5f32538aa21141236c27a&quot;,
+                {
+                    center: [16.5115306, 80.6160469],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  &quot;zoom&quot;: 13,
+  &quot;zoomControl&quot;: true,
+  &quot;preferCanvas&quot;: false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_23ef854f8b5ad477d4215989c13928d8 = L.tileLayer(
+                &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
+                {
+  &quot;minZoom&quot;: 0,
+  &quot;maxZoom&quot;: 19,
+  &quot;maxNativeZoom&quot;: 19,
+  &quot;noWrap&quot;: false,
+  &quot;attribution&quot;: &quot;\u0026copy; \u003ca href=\&quot;https://www.openstreetmap.org/copyright\&quot;\u003eOpenStreetMap\u003c/a\u003e contributors&quot;,
+  &quot;subdomains&quot;: &quot;abc&quot;,
+  &quot;detectRetina&quot;: false,
+  &quot;tms&quot;: false,
+  &quot;opacity&quot;: 1,
+}
+
+            );
+        
+    
+            tile_layer_23ef854f8b5ad477d4215989c13928d8.addTo(map_0fed191ab2f5f32538aa21141236c27a);
+        
+    
+            var marker_f7bafd9e7697f1c572266826989c90be = L.marker(
+                [16.5151317, 80.7037849],
+                {
+}
+            ).addTo(map_0fed191ab2f5f32538aa21141236c27a);
+        
+    
+            var icon_84e9dd9badf5ba363ef80232d83c12a5 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;ok-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_99e9d8dbdbac947c1706bda70e4dbc2e = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_d71a38b069726f949d8a0ca4cccba310 = $(`&lt;div id=&quot;html_d71a38b069726f949d8a0ca4cccba310&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;         &lt;div style=&quot;font-family: Arial;                     min-width: 200px;                     padding: 5px;&quot;&gt;             &lt;h4 style=&quot;margin:0;                        color: green;&quot;&gt;                 🟢 SAFE ZONE             &lt;/h4&gt;             &lt;hr&gt;             &lt;b&gt;Location:&lt;/b&gt; jagadurga study circle&lt;br&gt;             &lt;b&gt;Risk Level:&lt;/b&gt; Safe&lt;br&gt;             &lt;b&gt;Confidence:&lt;/b&gt; 95%&lt;br&gt;             &lt;b&gt;Danger Probability:&lt;/b&gt; 5%&lt;br&gt;             &lt;hr&gt;             &lt;b&gt;Recommended Action:&lt;/b&gt;&lt;br&gt;             Routine patrol — no immediate action required         &lt;/div&gt;         &lt;/div&gt;`)[0];
+                popup_99e9d8dbdbac947c1706bda70e4dbc2e.setContent(html_d71a38b069726f949d8a0ca4cccba310);
+            
+        
+
+        marker_f7bafd9e7697f1c572266826989c90be.bindPopup(popup_99e9d8dbdbac947c1706bda70e4dbc2e)
+        ;
+
+        
+    
+    
+            marker_f7bafd9e7697f1c572266826989c90be.bindTooltip(
+                `&lt;div&gt;
+                     jagadurga study circle — Safe
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_f7bafd9e7697f1c572266826989c90be.setIcon(icon_84e9dd9badf5ba363ef80232d83c12a5);
+            
+    
+            var marker_334d1808d693462242cf9dc400dc79fe = L.marker(
+                [16.5002513, 80.647803],
+                {
+}
+            ).addTo(map_0fed191ab2f5f32538aa21141236c27a);
+        
+    
+            var icon_ffa9fa06678cc4899cdcc56564149b5a = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;red&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;exclamation-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_a4758135c56f33b152336ebe1e1e9588 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_ce42c46979ab282d0e79c10759e28a73 = $(`&lt;div id=&quot;html_ce42c46979ab282d0e79c10759e28a73&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;         &lt;div style=&quot;font-family: Arial;                     min-width: 200px;                     padding: 5px;&quot;&gt;             &lt;h4 style=&quot;margin:0;                        color: red;&quot;&gt;                 🔴 DANGEROUS ZONE             &lt;/h4&gt;             &lt;hr&gt;             &lt;b&gt;Location:&lt;/b&gt; Mango Hotels Vybrant&lt;br&gt;             &lt;b&gt;Risk Level:&lt;/b&gt; Dangerous&lt;br&gt;             &lt;b&gt;Confidence:&lt;/b&gt; 94%&lt;br&gt;             &lt;b&gt;Danger Probability:&lt;/b&gt; 94%&lt;br&gt;             &lt;hr&gt;             &lt;b&gt;Recommended Action:&lt;/b&gt;&lt;br&gt;             Deploy patrol immediately — high risk zone detected         &lt;/div&gt;         &lt;/div&gt;`)[0];
+                popup_a4758135c56f33b152336ebe1e1e9588.setContent(html_ce42c46979ab282d0e79c10759e28a73);
+            
+        
+
+        marker_334d1808d693462242cf9dc400dc79fe.bindPopup(popup_a4758135c56f33b152336ebe1e1e9588)
+        ;
+
+        
+    
+    
+            marker_334d1808d693462242cf9dc400dc79fe.bindTooltip(
+                `&lt;div&gt;
+                     Mango Hotels Vybrant — Dangerous
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_334d1808d693462242cf9dc400dc79fe.setIcon(icon_ffa9fa06678cc4899cdcc56564149b5a);
+            
+    
+            var marker_38f63cf0f6b0d1ecb5380868cb4d129f = L.marker(
+                [16.5179683, 80.6195724],
+                {
+}
+            ).addTo(map_0fed191ab2f5f32538aa21141236c27a);
+        
+    
+            var icon_df1934db473e07a89d51d3bf4dc6bd5f = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;ok-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_a399562178888bd1020ee47cfe117e49 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_4efd3ad412a024419e313dd25830f0b9 = $(`&lt;div id=&quot;html_4efd3ad412a024419e313dd25830f0b9&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;         &lt;div style=&quot;font-family: Arial;                     min-width: 200px;                     padding: 5px;&quot;&gt;             &lt;h4 style=&quot;margin:0;                        color: green;&quot;&gt;                 🟢 SAFE ZONE             &lt;/h4&gt;             &lt;hr&gt;             &lt;b&gt;Location:&lt;/b&gt; Vijayawada Junction&lt;br&gt;             &lt;b&gt;Risk Level:&lt;/b&gt; Safe&lt;br&gt;             &lt;b&gt;Confidence:&lt;/b&gt; 75%&lt;br&gt;             &lt;b&gt;Danger Probability:&lt;/b&gt; 25%&lt;br&gt;             &lt;hr&gt;             &lt;b&gt;Recommended Action:&lt;/b&gt;&lt;br&gt;             Routine patrol — no immediate action required         &lt;/div&gt;         &lt;/div&gt;`)[0];
+                popup_a399562178888bd1020ee47cfe117e49.setContent(html_4efd3ad412a024419e313dd25830f0b9);
+            
+        
+
+        marker_38f63cf0f6b0d1ecb5380868cb4d129f.bindPopup(popup_a399562178888bd1020ee47cfe117e49)
+        ;
+
+        
+    
+    
+            marker_38f63cf0f6b0d1ecb5380868cb4d129f.bindTooltip(
+                `&lt;div&gt;
+                     Vijayawada Junction — Safe
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_38f63cf0f6b0d1ecb5380868cb4d129f.setIcon(icon_df1934db473e07a89d51d3bf4dc6bd5f);
+            
+    
+            var marker_d366450d26e4730ff0561085fd852ac9 = L.marker(
+                [16.5204153, 80.6196802],
+                {
+}
+            ).addTo(map_0fed191ab2f5f32538aa21141236c27a);
+        
+    
+            var icon_25b028b63af32401efdd34bf27b35f14 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;red&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;exclamation-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_ad961be33b90615a88e461ced7a8cb54 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_b5113ae0e971fe7d5b2ab70dceca5dc9 = $(`&lt;div id=&quot;html_b5113ae0e971fe7d5b2ab70dceca5dc9&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;         &lt;div style=&quot;font-family: Arial;                     min-width: 200px;                     padding: 5px;&quot;&gt;             &lt;h4 style=&quot;margin:0;                        color: red;&quot;&gt;                 🔴 DANGEROUS ZONE             &lt;/h4&gt;             &lt;hr&gt;             &lt;b&gt;Location:&lt;/b&gt; Vijayawada Junction Railway Station&lt;br&gt;             &lt;b&gt;Risk Level:&lt;/b&gt; Dangerous&lt;br&gt;             &lt;b&gt;Confidence:&lt;/b&gt; 91%&lt;br&gt;             &lt;b&gt;Danger Probability:&lt;/b&gt; 91%&lt;br&gt;             &lt;hr&gt;             &lt;b&gt;Recommended Action:&lt;/b&gt;&lt;br&gt;             Deploy patrol immediately — high risk zone detected         &lt;/div&gt;         &lt;/div&gt;`)[0];
+                popup_ad961be33b90615a88e461ced7a8cb54.setContent(html_b5113ae0e971fe7d5b2ab70dceca5dc9);
+            
+        
+
+        marker_d366450d26e4730ff0561085fd852ac9.bindPopup(popup_ad961be33b90615a88e461ced7a8cb54)
+        ;
+
+        
+    
+    
+            marker_d366450d26e4730ff0561085fd852ac9.bindTooltip(
+                `&lt;div&gt;
+                     Vijayawada Junction Railway Station — Dangerous
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_d366450d26e4730ff0561085fd852ac9.setIcon(icon_25b028b63af32401efdd34bf27b35f14);
+            
+    
+            var marker_13136b0d60ff4c8d072be9dff63822ea = L.marker(
+                [16.5252999, 80.6483527],
+                {
+}
+            ).addTo(map_0fed191ab2f5f32538aa21141236c27a);
+        
+    
+            var icon_7853a790235b41c4f43a796da50b2271 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;ok-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_ca46f214a37fa06bf9f8dac47be7653d = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_ace8d4fa2430bce85743723c58311dfe = $(`&lt;div id=&quot;html_ace8d4fa2430bce85743723c58311dfe&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;         &lt;div style=&quot;font-family: Arial;                     min-width: 200px;                     padding: 5px;&quot;&gt;             &lt;h4 style=&quot;margin:0;                        color: green;&quot;&gt;                 🟢 SAFE ZONE             &lt;/h4&gt;             &lt;hr&gt;             &lt;b&gt;Location:&lt;/b&gt; Madhura Nagar&lt;br&gt;             &lt;b&gt;Risk Level:&lt;/b&gt; Safe&lt;br&gt;             &lt;b&gt;Confidence:&lt;/b&gt; 78%&lt;br&gt;             &lt;b&gt;Danger Probability:&lt;/b&gt; 22%&lt;br&gt;             &lt;hr&gt;             &lt;b&gt;Recommended Action:&lt;/b&gt;&lt;br&gt;             Routine patrol — no immediate action required         &lt;/div&gt;         &lt;/div&gt;`)[0];
+                popup_ca46f214a37fa06bf9f8dac47be7653d.setContent(html_ace8d4fa2430bce85743723c58311dfe);
+            
+        
+
+        marker_13136b0d60ff4c8d072be9dff63822ea.bindPopup(popup_ca46f214a37fa06bf9f8dac47be7653d)
+        ;
+
+        
+    
+    
+            marker_13136b0d60ff4c8d072be9dff63822ea.bindTooltip(
+                `&lt;div&gt;
+                     Madhura Nagar — Safe
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_13136b0d60ff4c8d072be9dff63822ea.setIcon(icon_7853a790235b41c4f43a796da50b2271);
+            
+    
+            var marker_b448463fea682ad21d2ae82289816434 = L.marker(
+                [16.5302902, 80.6316006],
+                {
+}
+            ).addTo(map_0fed191ab2f5f32538aa21141236c27a);
+        
+    
+            var icon_c71dd34b50c8d033bd1f6841dd7acdd0 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;ok-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_461adaf56197841f2b68a04c13202d22 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_a324e8afb69f2510bbfdffd4a5b63f93 = $(`&lt;div id=&quot;html_a324e8afb69f2510bbfdffd4a5b63f93&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;         &lt;div style=&quot;font-family: Arial;                     min-width: 200px;                     padding: 5px;&quot;&gt;             &lt;h4 style=&quot;margin:0;                        color: green;&quot;&gt;                 🟢 SAFE ZONE             &lt;/h4&gt;             &lt;hr&gt;             &lt;b&gt;Location:&lt;/b&gt; Ayodhya Nagar&lt;br&gt;             &lt;b&gt;Risk Level:&lt;/b&gt; Safe&lt;br&gt;             &lt;b&gt;Confidence:&lt;/b&gt; 95%&lt;br&gt;             &lt;b&gt;Danger Probability:&lt;/b&gt; 5%&lt;br&gt;             &lt;hr&gt;             &lt;b&gt;Recommended Action:&lt;/b&gt;&lt;br&gt;             Routine patrol — no immediate action required         &lt;/div&gt;         &lt;/div&gt;`)[0];
+                popup_461adaf56197841f2b68a04c13202d22.setContent(html_a324e8afb69f2510bbfdffd4a5b63f93);
+            
+        
+
+        marker_b448463fea682ad21d2ae82289816434.bindPopup(popup_461adaf56197841f2b68a04c13202d22)
+        ;
+
+        
+    
+    
+            marker_b448463fea682ad21d2ae82289816434.bindTooltip(
+                `&lt;div&gt;
+                     Ayodhya Nagar — Safe
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_b448463fea682ad21d2ae82289816434.setIcon(icon_c71dd34b50c8d033bd1f6841dd7acdd0);
+            
+    
+            var marker_bc4a5ec3f5e809db1ac36d67f3b65225 = L.marker(
+                [16.5762979, 80.6829916],
+                {
+}
+            ).addTo(map_0fed191ab2f5f32538aa21141236c27a);
+        
+    
+            var icon_d581d57dafc9c9dc9c09a991e1f0c425 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;red&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;exclamation-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_7e734faa60c103d6a5ca0d506cb127e0 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_ddec8602fd01498bcff92c45797a5043 = $(`&lt;div id=&quot;html_ddec8602fd01498bcff92c45797a5043&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;         &lt;div style=&quot;font-family: Arial;                     min-width: 200px;                     padding: 5px;&quot;&gt;             &lt;h4 style=&quot;margin:0;                        color: red;&quot;&gt;                 🔴 DANGEROUS ZONE             &lt;/h4&gt;             &lt;hr&gt;             &lt;b&gt;Location:&lt;/b&gt; cheruvu centre&lt;br&gt;             &lt;b&gt;Risk Level:&lt;/b&gt; Dangerous&lt;br&gt;             &lt;b&gt;Confidence:&lt;/b&gt; 94%&lt;br&gt;             &lt;b&gt;Danger Probability:&lt;/b&gt; 94%&lt;br&gt;             &lt;hr&gt;             &lt;b&gt;Recommended Action:&lt;/b&gt;&lt;br&gt;             Deploy patrol immediately — high risk zone detected         &lt;/div&gt;         &lt;/div&gt;`)[0];
+                popup_7e734faa60c103d6a5ca0d506cb127e0.setContent(html_ddec8602fd01498bcff92c45797a5043);
+            
+        
+
+        marker_bc4a5ec3f5e809db1ac36d67f3b65225.bindPopup(popup_7e734faa60c103d6a5ca0d506cb127e0)
+        ;
+
+        
+    
+    
+            marker_bc4a5ec3f5e809db1ac36d67f3b65225.bindTooltip(
+                `&lt;div&gt;
+                     cheruvu centre — Dangerous
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_bc4a5ec3f5e809db1ac36d67f3b65225.setIcon(icon_d581d57dafc9c9dc9c09a991e1f0c425);
+            
+    
+            var marker_113dbdcf8400a28cf80318ce4d9f2db1 = L.marker(
+                [16.5314083, 80.5967426],
+                {
+}
+            ).addTo(map_0fed191ab2f5f32538aa21141236c27a);
+        
+    
+            var icon_91b8f717eee433e271104d656d05ed8b = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;ok-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_59abc194bf1c281ecffa65052a6418f1 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_077c07dbbe2146013c20ba3f09ac8f76 = $(`&lt;div id=&quot;html_077c07dbbe2146013c20ba3f09ac8f76&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;         &lt;div style=&quot;font-family: Arial;                     min-width: 200px;                     padding: 5px;&quot;&gt;             &lt;h4 style=&quot;margin:0;                        color: green;&quot;&gt;                 🟢 SAFE ZONE             &lt;/h4&gt;             &lt;hr&gt;             &lt;b&gt;Location:&lt;/b&gt; Sivalayam Centre&lt;br&gt;             &lt;b&gt;Risk Level:&lt;/b&gt; Safe&lt;br&gt;             &lt;b&gt;Confidence:&lt;/b&gt; 75%&lt;br&gt;             &lt;b&gt;Danger Probability:&lt;/b&gt; 25%&lt;br&gt;             &lt;hr&gt;             &lt;b&gt;Recommended Action:&lt;/b&gt;&lt;br&gt;             Routine patrol — no immediate action required         &lt;/div&gt;         &lt;/div&gt;`)[0];
+                popup_59abc194bf1c281ecffa65052a6418f1.setContent(html_077c07dbbe2146013c20ba3f09ac8f76);
+            
+        
+
+        marker_113dbdcf8400a28cf80318ce4d9f2db1.bindPopup(popup_59abc194bf1c281ecffa65052a6418f1)
+        ;
+
+        
+    
+    
+            marker_113dbdcf8400a28cf80318ce4d9f2db1.bindTooltip(
+                `&lt;div&gt;
+                     Sivalayam Centre — Safe
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_113dbdcf8400a28cf80318ce4d9f2db1.setIcon(icon_91b8f717eee433e271104d656d05ed8b);
+            
+    
+            var marker_0ebeacc24ead1ad047cadef2a2ba589d = L.marker(
+                [16.5077267, 80.6158205],
+                {
+}
+            ).addTo(map_0fed191ab2f5f32538aa21141236c27a);
+        
+    
+            var icon_87aeed9091bf1a3b3e1be0cb7c03b8ea = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;red&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;exclamation-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_88e8e0f4741105b63304ada66762346c = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_04875c36fe92c4e6750abac6fb2451d2 = $(`&lt;div id=&quot;html_04875c36fe92c4e6750abac6fb2451d2&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;         &lt;div style=&quot;font-family: Arial;                     min-width: 200px;                     padding: 5px;&quot;&gt;             &lt;h4 style=&quot;margin:0;                        color: red;&quot;&gt;                 🔴 DANGEROUS ZONE             &lt;/h4&gt;             &lt;hr&gt;             &lt;b&gt;Location:&lt;/b&gt; PNBS Bus Stand  Road&lt;br&gt;             &lt;b&gt;Risk Level:&lt;/b&gt; Dangerous&lt;br&gt;             &lt;b&gt;Confidence:&lt;/b&gt; 91%&lt;br&gt;             &lt;b&gt;Danger Probability:&lt;/b&gt; 91%&lt;br&gt;             &lt;hr&gt;             &lt;b&gt;Recommended Action:&lt;/b&gt;&lt;br&gt;             Deploy patrol immediately — high risk zone detected         &lt;/div&gt;         &lt;/div&gt;`)[0];
+                popup_88e8e0f4741105b63304ada66762346c.setContent(html_04875c36fe92c4e6750abac6fb2451d2);
+            
+        
+
+        marker_0ebeacc24ead1ad047cadef2a2ba589d.bindPopup(popup_88e8e0f4741105b63304ada66762346c)
+        ;
+
+        
+    
+    
+            marker_0ebeacc24ead1ad047cadef2a2ba589d.bindTooltip(
+                `&lt;div&gt;
+                     PNBS Bus Stand  Road — Dangerous
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_0ebeacc24ead1ad047cadef2a2ba589d.setIcon(icon_87aeed9091bf1a3b3e1be0cb7c03b8ea);
+            
+    
+            var marker_e76cdfc4eab3a134c8653125b97aaab8 = L.marker(
+                [16.507715, 80.6152077],
+                {
+}
+            ).addTo(map_0fed191ab2f5f32538aa21141236c27a);
+        
+    
+            var icon_de7b0e40458739c1cbfdbbbab97e2527 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;ok-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_37a338cac3917594fb412d6d312f8397 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_ed3269bcde8255b3b7a8fd3ee18cb6d6 = $(`&lt;div id=&quot;html_ed3269bcde8255b3b7a8fd3ee18cb6d6&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;         &lt;div style=&quot;font-family: Arial;                     min-width: 200px;                     padding: 5px;&quot;&gt;             &lt;h4 style=&quot;margin:0;                        color: green;&quot;&gt;                 🟢 SAFE ZONE             &lt;/h4&gt;             &lt;hr&gt;             &lt;b&gt;Location:&lt;/b&gt; Vijayawada Bus Stand&lt;br&gt;             &lt;b&gt;Risk Level:&lt;/b&gt; Safe&lt;br&gt;             &lt;b&gt;Confidence:&lt;/b&gt; 78%&lt;br&gt;             &lt;b&gt;Danger Probability:&lt;/b&gt; 22%&lt;br&gt;             &lt;hr&gt;             &lt;b&gt;Recommended Action:&lt;/b&gt;&lt;br&gt;             Routine patrol — no immediate action required         &lt;/div&gt;         &lt;/div&gt;`)[0];
+                popup_37a338cac3917594fb412d6d312f8397.setContent(html_ed3269bcde8255b3b7a8fd3ee18cb6d6);
+            
+        
+
+        marker_e76cdfc4eab3a134c8653125b97aaab8.bindPopup(popup_37a338cac3917594fb412d6d312f8397)
+        ;
+
+        
+    
+    
+            marker_e76cdfc4eab3a134c8653125b97aaab8.bindTooltip(
+                `&lt;div&gt;
+                     Vijayawada Bus Stand — Safe
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_e76cdfc4eab3a134c8653125b97aaab8.setIcon(icon_de7b0e40458739c1cbfdbbbab97e2527);
+            
+    
+            var marker_15cdd63e041e65ff6fe6d495c7447e38 = L.marker(
+                [16.5198796, 80.6432172],
+                {
+}
+            ).addTo(map_0fed191ab2f5f32538aa21141236c27a);
+        
+    
+            var icon_6948c76fb178195b42a6faf1fdd188eb = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;ok-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_295af8d247ea76d70f8ac0cd51691707 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_8c451a3edac84ca1c1af696b9dc5e020 = $(`&lt;div id=&quot;html_8c451a3edac84ca1c1af696b9dc5e020&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;         &lt;div style=&quot;font-family: Arial;                     min-width: 200px;                     padding: 5px;&quot;&gt;             &lt;h4 style=&quot;margin:0;                        color: green;&quot;&gt;                 🟢 SAFE ZONE             &lt;/h4&gt;             &lt;hr&gt;             &lt;b&gt;Location:&lt;/b&gt; Alluri Seetharamaraju Bridge&lt;br&gt;             &lt;b&gt;Risk Level:&lt;/b&gt; Safe&lt;br&gt;             &lt;b&gt;Confidence:&lt;/b&gt; 95%&lt;br&gt;             &lt;b&gt;Danger Probability:&lt;/b&gt; 5%&lt;br&gt;             &lt;hr&gt;             &lt;b&gt;Recommended Action:&lt;/b&gt;&lt;br&gt;             Routine patrol — no immediate action required         &lt;/div&gt;         &lt;/div&gt;`)[0];
+                popup_295af8d247ea76d70f8ac0cd51691707.setContent(html_8c451a3edac84ca1c1af696b9dc5e020);
+            
+        
+
+        marker_15cdd63e041e65ff6fe6d495c7447e38.bindPopup(popup_295af8d247ea76d70f8ac0cd51691707)
+        ;
+
+        
+    
+    
+            marker_15cdd63e041e65ff6fe6d495c7447e38.bindTooltip(
+                `&lt;div&gt;
+                     Alluri Seetharamaraju Bridge — Safe
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_15cdd63e041e65ff6fe6d495c7447e38.setIcon(icon_6948c76fb178195b42a6faf1fdd188eb);
+            
+    
+            var marker_eef918b276bb6260a9cc577c34952f4c = L.marker(
+                [16.5433489, 80.6109388],
+                {
+}
+            ).addTo(map_0fed191ab2f5f32538aa21141236c27a);
+        
+    
+            var icon_945f47b87b7141835368493825556d2a = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;red&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;exclamation-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_9e7b12c91f821597f150de673deb7650 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_000125e7b57bc0b7b414702627556a7c = $(`&lt;div id=&quot;html_000125e7b57bc0b7b414702627556a7c&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;         &lt;div style=&quot;font-family: Arial;                     min-width: 200px;                     padding: 5px;&quot;&gt;             &lt;h4 style=&quot;margin:0;                        color: red;&quot;&gt;                 🔴 DANGEROUS ZONE             &lt;/h4&gt;             &lt;hr&gt;             &lt;b&gt;Location:&lt;/b&gt; Nehru Inner Ring Road Flyover&lt;br&gt;             &lt;b&gt;Risk Level:&lt;/b&gt; Dangerous&lt;br&gt;             &lt;b&gt;Confidence:&lt;/b&gt; 94%&lt;br&gt;             &lt;b&gt;Danger Probability:&lt;/b&gt; 94%&lt;br&gt;             &lt;hr&gt;             &lt;b&gt;Recommended Action:&lt;/b&gt;&lt;br&gt;             Deploy patrol immediately — high risk zone detected         &lt;/div&gt;         &lt;/div&gt;`)[0];
+                popup_9e7b12c91f821597f150de673deb7650.setContent(html_000125e7b57bc0b7b414702627556a7c);
+            
+        
+
+        marker_eef918b276bb6260a9cc577c34952f4c.bindPopup(popup_9e7b12c91f821597f150de673deb7650)
+        ;
+
+        
+    
+    
+            marker_eef918b276bb6260a9cc577c34952f4c.bindTooltip(
+                `&lt;div&gt;
+                     Nehru Inner Ring Road Flyover — Dangerous
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_eef918b276bb6260a9cc577c34952f4c.setIcon(icon_945f47b87b7141835368493825556d2a);
+            
+    
+            var marker_b38e446a278adaa14db657e8f5714677 = L.marker(
+                [16.5448141, 80.6118854],
+                {
+}
+            ).addTo(map_0fed191ab2f5f32538aa21141236c27a);
+        
+    
+            var icon_85ea5ada6d25d177433679de45f86292 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;ok-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_086e2883a03e45a52e8cdec480fa47f8 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_611da0048fe766442c1e98783ebf884e = $(`&lt;div id=&quot;html_611da0048fe766442c1e98783ebf884e&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;         &lt;div style=&quot;font-family: Arial;                     min-width: 200px;                     padding: 5px;&quot;&gt;             &lt;h4 style=&quot;margin:0;                        color: green;&quot;&gt;                 🟢 SAFE ZONE             &lt;/h4&gt;             &lt;hr&gt;             &lt;b&gt;Location:&lt;/b&gt; Flyover Ramp&lt;br&gt;             &lt;b&gt;Risk Level:&lt;/b&gt; Safe&lt;br&gt;             &lt;b&gt;Confidence:&lt;/b&gt; 75%&lt;br&gt;             &lt;b&gt;Danger Probability:&lt;/b&gt; 25%&lt;br&gt;             &lt;hr&gt;             &lt;b&gt;Recommended Action:&lt;/b&gt;&lt;br&gt;             Routine patrol — no immediate action required         &lt;/div&gt;         &lt;/div&gt;`)[0];
+                popup_086e2883a03e45a52e8cdec480fa47f8.setContent(html_611da0048fe766442c1e98783ebf884e);
+            
+        
+
+        marker_b38e446a278adaa14db657e8f5714677.bindPopup(popup_086e2883a03e45a52e8cdec480fa47f8)
+        ;
+
+        
+    
+    
+            marker_b38e446a278adaa14db657e8f5714677.bindTooltip(
+                `&lt;div&gt;
+                     Flyover Ramp — Safe
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_b38e446a278adaa14db657e8f5714677.setIcon(icon_85ea5ada6d25d177433679de45f86292);
+            
+    
+            var marker_c50a35aa3e566d3d85fc9b88bd82db92 = L.marker(
+                [16.5498582, 80.5733524],
+                {
+}
+            ).addTo(map_0fed191ab2f5f32538aa21141236c27a);
+        
+    
+            var icon_435e149b7d0c8b21b4f2278704bc6565 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;red&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;exclamation-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_8296256df8c634a5add5c8db39dfcded = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_e6d1cca2c8d1bcf44daee85a6341e1db = $(`&lt;div id=&quot;html_e6d1cca2c8d1bcf44daee85a6341e1db&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;         &lt;div style=&quot;font-family: Arial;                     min-width: 200px;                     padding: 5px;&quot;&gt;             &lt;h4 style=&quot;margin:0;                        color: red;&quot;&gt;                 🔴 DANGEROUS ZONE             &lt;/h4&gt;             &lt;hr&gt;             &lt;b&gt;Location:&lt;/b&gt; SSS Colony&lt;br&gt;             &lt;b&gt;Risk Level:&lt;/b&gt; Dangerous&lt;br&gt;             &lt;b&gt;Confidence:&lt;/b&gt; 91%&lt;br&gt;             &lt;b&gt;Danger Probability:&lt;/b&gt; 91%&lt;br&gt;             &lt;hr&gt;             &lt;b&gt;Recommended Action:&lt;/b&gt;&lt;br&gt;             Deploy patrol immediately — high risk zone detected         &lt;/div&gt;         &lt;/div&gt;`)[0];
+                popup_8296256df8c634a5add5c8db39dfcded.setContent(html_e6d1cca2c8d1bcf44daee85a6341e1db);
+            
+        
+
+        marker_c50a35aa3e566d3d85fc9b88bd82db92.bindPopup(popup_8296256df8c634a5add5c8db39dfcded)
+        ;
+
+        
+    
+    
+            marker_c50a35aa3e566d3d85fc9b88bd82db92.bindTooltip(
+                `&lt;div&gt;
+                     SSS Colony — Dangerous
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_c50a35aa3e566d3d85fc9b88bd82db92.setIcon(icon_435e149b7d0c8b21b4f2278704bc6565);
+            
+    
+            var marker_d5f4984e738cecec052140d8b7a7b9bc = L.marker(
+                [16.5145014, 80.6660699],
+                {
+}
+            ).addTo(map_0fed191ab2f5f32538aa21141236c27a);
+        
+    
+            var icon_c5863f864c32d1099fcb2a8739fb4f37 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;ok-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_72f696b1c3a7420d6b1a94e40aab3521 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_01e6ac049f0ea7d3f228b9366d9cee8b = $(`&lt;div id=&quot;html_01e6ac049f0ea7d3f228b9366d9cee8b&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;         &lt;div style=&quot;font-family: Arial;                     min-width: 200px;                     padding: 5px;&quot;&gt;             &lt;h4 style=&quot;margin:0;                        color: green;&quot;&gt;                 🟢 SAFE ZONE             &lt;/h4&gt;             &lt;hr&gt;             &lt;b&gt;Location:&lt;/b&gt; Veterinary Colony Park&lt;br&gt;             &lt;b&gt;Risk Level:&lt;/b&gt; Safe&lt;br&gt;             &lt;b&gt;Confidence:&lt;/b&gt; 78%&lt;br&gt;             &lt;b&gt;Danger Probability:&lt;/b&gt; 22%&lt;br&gt;             &lt;hr&gt;             &lt;b&gt;Recommended Action:&lt;/b&gt;&lt;br&gt;             Routine patrol — no immediate action required         &lt;/div&gt;         &lt;/div&gt;`)[0];
+                popup_72f696b1c3a7420d6b1a94e40aab3521.setContent(html_01e6ac049f0ea7d3f228b9366d9cee8b);
+            
+        
+
+        marker_d5f4984e738cecec052140d8b7a7b9bc.bindPopup(popup_72f696b1c3a7420d6b1a94e40aab3521)
+        ;
+
+        
+    
+    
+            marker_d5f4984e738cecec052140d8b7a7b9bc.bindTooltip(
+                `&lt;div&gt;
+                     Veterinary Colony Park — Safe
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_d5f4984e738cecec052140d8b7a7b9bc.setIcon(icon_c5863f864c32d1099fcb2a8739fb4f37);
+            
+    
+            var marker_b64e1447a4e6e33fdb647f4ff56af4c5 = L.marker(
+                [16.5076279, 80.6433402],
+                {
+}
+            ).addTo(map_0fed191ab2f5f32538aa21141236c27a);
+        
+    
+            var icon_ee018426eb7c7eade001ed9947157fc9 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;ok-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_d8676f80cfb22945d7f698cfa04338a8 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_55044e1002ef35838d292d338470cdd6 = $(`&lt;div id=&quot;html_55044e1002ef35838d292d338470cdd6&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;         &lt;div style=&quot;font-family: Arial;                     min-width: 200px;                     padding: 5px;&quot;&gt;             &lt;h4 style=&quot;margin:0;                        color: green;&quot;&gt;                 🟢 SAFE ZONE             &lt;/h4&gt;             &lt;hr&gt;             &lt;b&gt;Location:&lt;/b&gt; Cross Roads Restaurant&lt;br&gt;             &lt;b&gt;Risk Level:&lt;/b&gt; Safe&lt;br&gt;             &lt;b&gt;Confidence:&lt;/b&gt; 95%&lt;br&gt;             &lt;b&gt;Danger Probability:&lt;/b&gt; 5%&lt;br&gt;             &lt;hr&gt;             &lt;b&gt;Recommended Action:&lt;/b&gt;&lt;br&gt;             Routine patrol — no immediate action required         &lt;/div&gt;         &lt;/div&gt;`)[0];
+                popup_d8676f80cfb22945d7f698cfa04338a8.setContent(html_55044e1002ef35838d292d338470cdd6);
+            
+        
+
+        marker_b64e1447a4e6e33fdb647f4ff56af4c5.bindPopup(popup_d8676f80cfb22945d7f698cfa04338a8)
+        ;
+
+        
+    
+    
+            marker_b64e1447a4e6e33fdb647f4ff56af4c5.bindTooltip(
+                `&lt;div&gt;
+                     Cross Roads Restaurant — Safe
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_b64e1447a4e6e33fdb647f4ff56af4c5.setIcon(icon_ee018426eb7c7eade001ed9947157fc9);
+            
+    
+            var marker_38db7545cae9b1b30d0eff4b50228309 = L.marker(
+                [16.5056474, 80.6779416],
+                {
+}
+            ).addTo(map_0fed191ab2f5f32538aa21141236c27a);
+        
+    
+            var icon_ab443e4988a7823ed9a07834a11e189b = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;red&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;exclamation-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_53a09368e09660b1142fb1e3dc7d751e = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_944738673ec19a0474a279dee6a41b4e = $(`&lt;div id=&quot;html_944738673ec19a0474a279dee6a41b4e&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;         &lt;div style=&quot;font-family: Arial;                     min-width: 200px;                     padding: 5px;&quot;&gt;             &lt;h4 style=&quot;margin:0;                        color: red;&quot;&gt;                 🔴 DANGEROUS ZONE             &lt;/h4&gt;             &lt;hr&gt;             &lt;b&gt;Location:&lt;/b&gt; JAYACHANDRA Automobile &amp; ENGINEERING WORKS...PLOTNO-141&lt;br&gt;             &lt;b&gt;Risk Level:&lt;/b&gt; Dangerous&lt;br&gt;             &lt;b&gt;Confidence:&lt;/b&gt; 94%&lt;br&gt;             &lt;b&gt;Danger Probability:&lt;/b&gt; 94%&lt;br&gt;             &lt;hr&gt;             &lt;b&gt;Recommended Action:&lt;/b&gt;&lt;br&gt;             Deploy patrol immediately — high risk zone detected         &lt;/div&gt;         &lt;/div&gt;`)[0];
+                popup_53a09368e09660b1142fb1e3dc7d751e.setContent(html_944738673ec19a0474a279dee6a41b4e);
+            
+        
+
+        marker_38db7545cae9b1b30d0eff4b50228309.bindPopup(popup_53a09368e09660b1142fb1e3dc7d751e)
+        ;
+
+        
+    
+    
+            marker_38db7545cae9b1b30d0eff4b50228309.bindTooltip(
+                `&lt;div&gt;
+                     JAYACHANDRA Automobile &amp; ENGINEERING WORKS...PLOTNO-141 — Dangerous
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_38db7545cae9b1b30d0eff4b50228309.setIcon(icon_ab443e4988a7823ed9a07834a11e189b);
+            
+    
+            var marker_c345690c437461ef725545e7d38eb0cb = L.marker(
+                [16.5094276, 80.720597],
+                {
+}
+            ).addTo(map_0fed191ab2f5f32538aa21141236c27a);
+        
+    
+            var icon_bd0ac437588f92919656070a87a055eb = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;ok-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_f9373f5da2a1152b6baca6706fbd5473 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_5556c85bb682283cf1e7e7937b2b5436 = $(`&lt;div id=&quot;html_5556c85bb682283cf1e7e7937b2b5436&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;         &lt;div style=&quot;font-family: Arial;                     min-width: 200px;                     padding: 5px;&quot;&gt;             &lt;h4 style=&quot;margin:0;                        color: green;&quot;&gt;                 🟢 SAFE ZONE             &lt;/h4&gt;             &lt;hr&gt;             &lt;b&gt;Location:&lt;/b&gt; Nidamanuru Main Road&lt;br&gt;             &lt;b&gt;Risk Level:&lt;/b&gt; Safe&lt;br&gt;             &lt;b&gt;Confidence:&lt;/b&gt; 75%&lt;br&gt;             &lt;b&gt;Danger Probability:&lt;/b&gt; 25%&lt;br&gt;             &lt;hr&gt;             &lt;b&gt;Recommended Action:&lt;/b&gt;&lt;br&gt;             Routine patrol — no immediate action required         &lt;/div&gt;         &lt;/div&gt;`)[0];
+                popup_f9373f5da2a1152b6baca6706fbd5473.setContent(html_5556c85bb682283cf1e7e7937b2b5436);
+            
+        
+
+        marker_c345690c437461ef725545e7d38eb0cb.bindPopup(popup_f9373f5da2a1152b6baca6706fbd5473)
+        ;
+
+        
+    
+    
+            marker_c345690c437461ef725545e7d38eb0cb.bindTooltip(
+                `&lt;div&gt;
+                     Nidamanuru Main Road — Safe
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_c345690c437461ef725545e7d38eb0cb.setIcon(icon_bd0ac437588f92919656070a87a055eb);
+            
+    
+            var marker_fa2cd20ecbad750643d7c81d798a7e92 = L.marker(
+                [16.5165856, 80.6928343],
+                {
+}
+            ).addTo(map_0fed191ab2f5f32538aa21141236c27a);
+        
+    
+            var icon_0f76dd6ecd3cc49323c67126729d4875 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;red&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;exclamation-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_545a91372765335e62f5228e7bcedfe5 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_4c92074fcac432e2575bba19e24ec2a8 = $(`&lt;div id=&quot;html_4c92074fcac432e2575bba19e24ec2a8&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;         &lt;div style=&quot;font-family: Arial;                     min-width: 200px;                     padding: 5px;&quot;&gt;             &lt;h4 style=&quot;margin:0;                        color: red;&quot;&gt;                 🔴 DANGEROUS ZONE             &lt;/h4&gt;             &lt;hr&gt;             &lt;b&gt;Location:&lt;/b&gt; Kanuru Main Road&lt;br&gt;             &lt;b&gt;Risk Level:&lt;/b&gt; Dangerous&lt;br&gt;             &lt;b&gt;Confidence:&lt;/b&gt; 91%&lt;br&gt;             &lt;b&gt;Danger Probability:&lt;/b&gt; 91%&lt;br&gt;             &lt;hr&gt;             &lt;b&gt;Recommended Action:&lt;/b&gt;&lt;br&gt;             Deploy patrol immediately — high risk zone detected         &lt;/div&gt;         &lt;/div&gt;`)[0];
+                popup_545a91372765335e62f5228e7bcedfe5.setContent(html_4c92074fcac432e2575bba19e24ec2a8);
+            
+        
+
+        marker_fa2cd20ecbad750643d7c81d798a7e92.bindPopup(popup_545a91372765335e62f5228e7bcedfe5)
+        ;
+
+        
+    
+    
+            marker_fa2cd20ecbad750643d7c81d798a7e92.bindTooltip(
+                `&lt;div&gt;
+                     Kanuru Main Road — Dangerous
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_fa2cd20ecbad750643d7c81d798a7e92.setIcon(icon_0f76dd6ecd3cc49323c67126729d4875);
+            
+    
+            var marker_23d872a9f858796c9960b2aa1c9dd7cf = L.marker(
+                [16.5608704, 80.6287602],
+                {
+}
+            ).addTo(map_0fed191ab2f5f32538aa21141236c27a);
+        
+    
+            var icon_62712f0fc4496a7b64670b91778b7bda = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;ok-sign&quot;,
+  &quot;prefix&quot;: &quot;glyphicon&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_a6b2a2c976fde52d3b5562338ec66db3 = L.popup({
+  &quot;maxWidth&quot;: 300,
+});
+
+        
+            
+                var html_f6d351f5d0471829494d842f126d0944 = $(`&lt;div id=&quot;html_f6d351f5d0471829494d842f126d0944&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;         &lt;div style=&quot;font-family: Arial;                     min-width: 200px;                     padding: 5px;&quot;&gt;             &lt;h4 style=&quot;margin:0;                        color: green;&quot;&gt;                 🟢 SAFE ZONE             &lt;/h4&gt;             &lt;hr&gt;             &lt;b&gt;Location:&lt;/b&gt; Vijayawada West Bypass&lt;br&gt;             &lt;b&gt;Risk Level:&lt;/b&gt; Safe&lt;br&gt;             &lt;b&gt;Confidence:&lt;/b&gt; 78%&lt;br&gt;             &lt;b&gt;Danger Probability:&lt;/b&gt; 22%&lt;br&gt;             &lt;hr&gt;             &lt;b&gt;Recommended Action:&lt;/b&gt;&lt;br&gt;             Routine patrol — no immediate action required         &lt;/div&gt;         &lt;/div&gt;`)[0];
+                popup_a6b2a2c976fde52d3b5562338ec66db3.setContent(html_f6d351f5d0471829494d842f126d0944);
+            
+        
+
+        marker_23d872a9f858796c9960b2aa1c9dd7cf.bindPopup(popup_a6b2a2c976fde52d3b5562338ec66db3)
+        ;
+
+        
+    
+    
+            marker_23d872a9f858796c9960b2aa1c9dd7cf.bindTooltip(
+                `&lt;div&gt;
+                     Vijayawada West Bypass — Safe
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_23d872a9f858796c9960b2aa1c9dd7cf.setIcon(icon_62712f0fc4496a7b64670b91778b7bda);
+            
+&lt;/script&gt;
+&lt;/html&gt;" style="position:absolute;width:100%;height:100%;left:0;top:0;border:none !important;" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe></div></div>

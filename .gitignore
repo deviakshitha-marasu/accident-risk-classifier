@@ -1,0 +1,30 @@
+# Environment
+.env
+*.env
+
+# Data files — too large for GitHub
+data/raw/
+data/processed/
+
+# Model files — too large for GitHub
+models/*.pkl
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# MLflow database
+*.db
+mlruns/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+# Windows
+Thumbs.db
+Desktop.ini

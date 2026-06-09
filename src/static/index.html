@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accident Risk Zone Finder</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a2e;
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: #16213e;
+            padding: 20px 30px;
+            border-bottom: 2px solid #e94560;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            color: white;
+        }
+
+        .header span {
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin-left: auto;
+            align-items: center;
+        }
+
+        .search-bar input {
+            padding: 10px 16px;
+            border-radius: 6px;
+            border: none;
+            font-size: 15px;
+            width: 220px;
+            background: #0f3460;
+            color: white;
+            outline: none;
+        }
+
+        .search-bar input::placeholder {
+            color: #aaa;
+        }
+
+        .search-bar button {
+            padding: 10px 20px;
+            background: #e94560;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .search-bar button:hover {
+            background: #c73652;
+        }
+
+        .search-bar button:disabled {
+            background: #888;
+            cursor: not-allowed;
+        }
+
+        .stats-bar {
+            background: #16213e;
+            padding: 10px 30px;
+            display: flex;
+            gap: 30px;
+            font-size: 13px;
+            border-bottom: 1px solid #333;
+            min-height: 40px;
+            align-items: center;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot.red { background: #e94560; }
+        .dot.green { background: #4caf50; }
+        .dot.blue { background: #2196f3; }
+
+        .map-container {
+            flex: 1;
+            position: relative;
+        }
+
+        #map-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            display: none;
+        }
+
+        .loading .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #333;
+            border-top: 4px solid #e94560;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .placeholder {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #555;
+        }
+
+        .placeholder h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .placeholder p {
+            font-size: 15px;
+        }
+
+        .error {
+            background: #e94560;
+            padding: 10px 20px;
+            border-radius: 6px;
+            margin: 10px 30px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div>
+        <h1>🚦 Accident Risk Zone Finder</h1>
+        <span>City Traffic Department — Real-time Risk Analysis</span>
+    </div>
+    <div class="search-bar">
+        <input 
+            type="text" 
+            id="city-input" 
+            placeholder="Enter city name..."
+            onkeypress="if(event.key==='Enter') analyzeCity()"
+        />
+        <button onclick="analyzeCity()" id="analyze-btn">
+            Analyze City
+        </button>
+    </div>
+</div>
+
+<div class="stats-bar" id="stats-bar">
+    <span style="color:#aaa;">
+        Enter a city name above to see risk zones
+    </span>
+</div>
+
+<div class="error" id="error-msg"></div>
+
+<div class="map-container">
+    <div class="placeholder" id="placeholder">
+        <h2>🗺️</h2>
+        <p>Enter an Indian city name to generate the risk zone map</p>
+        <p style="margin-top:8px; font-size:13px; color:#444;">
+            e.g. Vijayawada, Hyderabad, Guntur, Chennai
+        </p>
+    </div>
+
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p id="loading-text">Fetching city data...</p>
+    </div>
+
+    <iframe id="map-frame" style="display:none;"></iframe>
+</div>
+
+<script>
+    async function analyzeCity() {
+        const cityInput = document.getElementById('city-input');
+        const city = cityInput.value.trim();
+
+        if (!city) {
+            showError('Please enter a city name');
+            return;
+        }
+
+        // Show loading
+        document.getElementById('placeholder').style.display = 'none';
+        document.getElementById('map-frame').style.display = 'none';
+        document.getElementById('loading').style.display = 'block';
+        document.getElementById('error-msg').style.display = 'none';
+        document.getElementById('analyze-btn').disabled = true;
+
+        const loadingMessages = [
+            'Fetching city coordinates...',
+            'Getting live weather data...',
+            'Finding road junctions...',
+            'Running risk predictions...',
+            'Generating map...'
+        ];
+
+        let msgIndex = 0;
+        const msgInterval = setInterval(() => {
+            if (msgIndex < loadingMessages.length) {
+                document.getElementById('loading-text').textContent = 
+                    loadingMessages[msgIndex++];
+            }
+        }, 3000);
+
+        try {
+            // Call city-risk-map endpoint for stats
+            const statsResponse = await fetch('/city-risk-map', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({city_name: city})
+            });
+
+            if (!statsResponse.ok) {
+                throw new Error('Could not analyze city. Please try again.');
+            }
+
+            const stats = await statsResponse.json();
+
+            // Update stats bar
+            document.getElementById('stats-bar').innerHTML = `
+                <div class="stat">
+                    <div class="dot blue"></div>
+                    <span><b>${stats.city}</b></span>
+                </div>
+                <div class="stat">
+                    <div class="dot blue"></div>
+                    <span>Total Junctions: <b>${stats.total_junctions}</b></span>
+                </div>
+                <div class="stat">
+                    <div class="dot red"></div>
+                    <span>Dangerous Zones: <b>${stats.dangerous_zones}</b></span>
+                </div>
+                <div class="stat">
+                    <div class="dot green"></div>
+                    <span>Safe Zones: <b>${stats.safe_zones}</b></span>
+                </div>
+                <div class="stat">
+                    <div class="dot blue"></div>
+                    <span>Weather: <b>${stats.weather}</b></span>
+                </div>
+                <div class="stat">
+                    <div class="dot blue"></div>
+                    <span>Light: <b>${stats.light_condition}</b></span>
+                </div>
+            `;
+
+            // Load map in iframe
+            const mapFrame = document.getElementById('map-frame');
+            const blob = new Blob([stats.map_html], {type: 'text/html'});
+            const url = URL.createObjectURL(blob);
+            mapFrame.src = url;
+            mapFrame.style.display = 'block';
+
+        } catch (error) {
+            showError(error.message);
+            document.getElementById('placeholder').style.display = 'block';
+        } finally {
+            clearInterval(msgInterval);
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('analyze-btn').disabled = false;
+        }
+    }
+
+    function showError(message) {
+        const errorDiv = document.getElementById('error-msg');
+        errorDiv.textContent = '⚠️ ' + message;
+        errorDiv.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
