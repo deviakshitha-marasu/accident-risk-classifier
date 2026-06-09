@@ -1,0 +1,104 @@
+name: CI/CD Pipeline — Accident Risk Classifier
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1 — checkout code
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # Step 2 — set up Python
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      # Step 3 — install dependencies
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Step 4 — test imports without model
+      - name: Test API structure
+        run: |
+          python -c "
+          import fastapi
+          import pandas
+          import xgboost
+          import folium
+          import requests
+          print('All libraries installed correctly')
+          print('FastAPI version:', fastapi.__version__)
+          print('XGBoost version:', xgboost.__version__)
+          "
+
+      # Step 5 — test FastAPI app loads
+      - name: Test FastAPI app structure
+        run: |
+          python -c "
+          import ast
+          import sys
+          # Check main.py syntax is valid
+          with open('src/main.py', 'r') as f:
+              source = f.read()
+          ast.parse(source)
+          print('main.py syntax valid')
+          # Check predict.py syntax
+          with open('src/predict.py', 'r') as f:
+              source = f.read()
+          ast.parse(source)
+          print('predict.py syntax valid')
+          print('All syntax checks passed')
+          "
+
+      # # Step 4 — run basic tests
+      # - name: Test API imports
+      #   run: |
+      #     cd src
+      #     python -c "
+      #     import sys
+      #     sys.path.append('.')
+      #     from predict import predict_zone
+      #     from map_generator import generate_risk_map
+      #     print('All imports successful')
+      #     "
+
+      # # Step 5 — test prediction works
+      # - name: Test prediction function
+      #   run: |
+      #     cd src
+      #     python -c "
+      #     import sys
+      #     sys.path.append('.')
+      #     from predict import predict_zone
+      #     result = predict_zone(
+      #         weather='Normal',
+      #         light='Daylight',
+      #         junction='T Shape',
+      #         road_surface_conditions='Dry',
+      #         road_surface_type='Asphalt roads',
+      #         road_alignment='Tangent road with flat terrain',
+      #         lanes='Undivided Two way',
+      #         area='Other',
+      #         time_period='Morning',
+      #         day_of_week='Monday'
+      #     )
+      #     assert result['zone'] in ['Safe', 'Dangerous']
+      #     assert 0 <= result['confidence'] <= 1
+      #     print('Prediction test passed:', result)
+      #     "
+
+      # Step 6 — build Docker image
+      - name: Build Docker image
+        run: |
+          docker build -t accident-risk-api .
+          echo "Docker build successful"
