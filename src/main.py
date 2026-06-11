@@ -1,3 +1,4 @@
+from src.monitoring import generate_drift_report, simulate_drift_check
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
@@ -34,6 +35,18 @@ def health_check():
         "message": "Accident Risk Classification API is live",
         "version": "1.0.0"
     }
+
+@app.get("/drift-check")
+def drift_check():
+    """
+    Runs drift detection on recent data
+    Returns drift report
+    """
+    try:
+        result = simulate_drift_check()
+        return result
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
 # ── Input/Output schemas ────────────────────────────────
 
