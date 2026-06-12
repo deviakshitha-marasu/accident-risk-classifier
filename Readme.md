@@ -34,37 +34,27 @@ occur rather than after.
 ---
 
 ## 2. System Overview
+
 Officer enters city name
 
-│
+    System auto-fetches conditions
 
-▼
+    Coordinates → Nominatim (OpenStreetMap)
 
-System auto-fetches conditions
+    Live weather → OpenWeatherMap API
 
-Coordinates → Nominatim (OpenStreetMap)
-
-Live weather → OpenWeatherMap API
-
-Road locations → OpenStreetMap
+    Road locations → OpenStreetMap
 
 Light condition → System time
 
-│
+    XGBoost classifier predicts each location
 
-▼
+    🟢 Safe → Routine patrol
 
-XGBoost classifier predicts each location
-
-🟢 Safe → Routine patrol
-
-🔴 Dangerous → Deploy patrol immediately
-
-│
-
-▼
+    🔴 Dangerous → Deploy patrol immediately
 
 Interactive risk map rendered in browser
+
 ---
 
 ## 3. Dataset
