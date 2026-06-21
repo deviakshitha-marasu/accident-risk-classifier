@@ -7,8 +7,8 @@ data/raw/
 data/processed/
 
 # Model files — too large for GitHub
-##models/*.pkl
-models/accident_risk_model.pkl
+#models/*.pkl
+#models/accident_risk_model.pkl
 
 # Python cache
 __pycache__/
