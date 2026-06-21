@@ -12,3 +12,4 @@ requests==2.32.3
 geopy==2.4.1
 python-dotenv==1.2.2
 aiofiles==24.1.0
+evidently == 0.4.30
